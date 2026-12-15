@@ -1,21 +1,50 @@
-# Rumah Bolon — Kelompok 2
+﻿# Rumah Bolon — Kelompok 2
 
-A static Unity WebGL player: game only, with a fullscreen button and watermark. No dependencies or framework.
+Proyek visualisasi Rumah Bolon dalam bentuk aplikasi 3D berbasis Unity WebGL untuk mata kuliah Grafika Komputer.
 
-## Preview
+## Cara Menjalankan
 
-Run `npm run dev` and open http://localhost:3000. Use an HTTP server; opening the HTML directly will not load Unity.
+### Melalui Vercel
 
-## Deploy to Vercel
+Buka [**rumah-bolon-3d-unity-50fsgispr-herdian.vercel.app**](https://rumah-bolon-3d-unity-50fsgispr-herdian.vercel.app) melalui browser, lalu tunggu hingga proses pemuatan selesai.
 
-The ready-to-host files are already in `public/`. Commit this project including `public/` to a GitHub repository and import it in Vercel. Use the **Other** framework preset. `vercel.json` sets the output to `public` and disables install/build commands. Keep this configuration: it supplies the gzip and WebAssembly response headers Unity needs.
+### Secara Lokal
 
-The compressed game is approximately 175 MB. Its data is split into files below 100 MB so it can be committed to GitHub normally. The page assembles the downloaded parts before starting Unity. Vercel Hobby's CLI source upload limit is 100 MB total, so use Git import for Hobby. On Pro you can also run `npx vercel --prod` from this folder.
+Pastikan Node.js dan npm sudah terpasang, kemudian jalankan:
 
-## Replace the game build
+```bash
+git clone https://github.com/herdiantwd/rumah-bolon-3d-unity.git
+cd rumah-bolon-3d-unity
+npm run dev
+```
 
-Put updated Unity files in the original `Build/` directory with the same filenames, then run `npm run build`. If supplied, a root `StreamingAssets/` directory is also copied. Commit the updated `public/` files to redeploy.
+Buka **http://localhost:3000** melalui browser. Pada Windows PowerShell, gunakan `npm.cmd run dev` jika `npm` diblokir oleh kebijakan eksekusi skrip.
 
-The original uncompressed build is excluded from Git and Vercel uploads. The compressed deployable assets are included, so deployment needs no build step. Keep `Build/` locally if you plan to regenerate the assets.
+Proyek tidak memerlukan instalasi dependensi tambahan atau proses build untuk dijalankan dari hasil clone. Berkas siap pakai sudah tersedia di direktori `public/`. Jalankan melalui server lokal di atas; membuka `index.html` secara langsung tidak akan memuat aplikasi Unity dengan benar.
 
-On Windows PowerShell, use `npm.cmd` / `npx.cmd` if the script execution policy blocks `npm` / `npx`.
+## Spesifikasi Proyek
+
+| Komponen | Spesifikasi |
+| --- | --- |
+| Nama proyek | Rumah Bolon |
+| Kelompok | Kelompok 2 |
+| Jenis aplikasi | Visualisasi 3D berbasis web |
+| Engine | Unity, dengan target WebGL |
+| Teknologi halaman | HTML, CSS, dan JavaScript tanpa framework tambahan |
+| Runtime server lokal | Node.js, menggunakan modul bawaan tanpa dependensi tambahan |
+| Hosting | Vercel, dengan direktori keluaran `public/` |
+| Format build | WebAssembly (`.wasm`), JavaScript, dan data Unity (`.data`) |
+| Optimasi aset | Kompresi gzip dan pemisahan data menjadi tiga bagian berukuran di bawah 100 MB per berkas |
+| Ukuran build terkompresi | Sekitar 175 MB |
+| Fitur halaman | Indikator pemuatan, tombol layar penuh, dan watermark Kelompok 2 |
+| Kebutuhan browser | Browser yang mendukung WebGL dan WebAssembly |
+
+### Memperbarui Build Unity
+
+Letakkan hasil ekspor Unity terbaru di direktori `Build/` dengan nama dasar `rumah-bolon-export`, lalu jalankan:
+
+```bash
+npm run build
+```
+
+Skrip akan mengompresi aset, memperbarui manifest, dan menyalin hasilnya ke `public/Build/`. Jika tersedia, direktori `StreamingAssets/` juga akan disalin ke `public/`. Build asli tidak disertakan dalam repositori; simpan hasil ekspor Unity secara lokal untuk melakukan pembaruan berikutnya.
