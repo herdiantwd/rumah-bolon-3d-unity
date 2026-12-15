@@ -6,7 +6,7 @@ Proyek visualisasi Rumah Bolon dalam bentuk aplikasi 3D berbasis Unity WebGL unt
 
 ### Melalui Vercel
 
-Buka [**rumah-bolon-3d-unity-50fsgispr-herdian.vercel.app**](https://rumah-bolon-3d-unity-50fsgispr-herdian.vercel.app) melalui browser, lalu tunggu hingga proses pemuatan selesai.
+Buka [**rumah-bolon-3d-unity-50fsgispr-herdian.vercel.app**](https://rumah-bolon-3d-unity.vercel.app) melalui browser, lalu tunggu hingga proses loading selesai.
 
 ### Secara Lokal
 
