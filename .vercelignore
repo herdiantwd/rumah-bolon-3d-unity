@@ -1,5 +1,5 @@
-Build/
-StreamingAssets/
-node_modules/
-scripts/
-README.md
+/Build/
+/StreamingAssets/
+/node_modules/
+/scripts/
+/README.md
